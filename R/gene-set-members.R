@@ -20,19 +20,31 @@ gene_set_members <- function(x) {
   }
 
   # Combine internal and external gene set identifiers
-  mg <- dplyr::inner_join(x$gene_set, x$gene_set_details, by = c("id" = "gene_set_id"))
+  mg <- dplyr::inner_join(
+    x$gene_set,
+    x$gene_set_details,
+    by = c("id" = "gene_set_id")
+  )
 
   # Keep only the relevant columns
   mg <- dplyr::select(mg, "id", gs_id = "systematic_name")
 
   # Add gene identifiers to link to the source_member table
-  mg <- dplyr::inner_join(mg, x$gene_set_source_member, by = c("id" = "gene_set_id"))
+  mg <- dplyr::inner_join(
+    mg,
+    x$gene_set_source_member,
+    by = c("id" = "gene_set_id")
+  )
 
   # Save the number of gene-geneset pairs before any modifications
   num_pairs <- nrow(mg)
 
   # Add source (original) gene identifiers
-  mg <- dplyr::inner_join(mg, x$source_member, by = c("source_member_id" = "id"))
+  mg <- dplyr::inner_join(
+    mg,
+    x$source_member,
+    by = c("source_member_id" = "id")
+  )
 
   # Save the number of source genes before any modifications
   num_source_genes <- n_distinct(mg$source_id)
@@ -69,7 +81,13 @@ gene_set_members <- function(x) {
   mg <- tidyr::replace_na(mg, list(db_ncbi_gene = "", db_gene_symbol = ""))
 
   # Keep only the relevant fields
-  mg <- dplyr::distinct(mg, .data$gs_id, .data$source_gene, .data$db_ncbi_gene, .data$db_gene_symbol)
+  mg <- dplyr::distinct(
+    mg,
+    .data$gs_id,
+    .data$source_gene,
+    .data$db_ncbi_gene,
+    .data$db_gene_symbol
+  )
 
   # Check that the table seems reasonable
   if (n_distinct(mg$db_ncbi_gene) < 30000) {
@@ -91,11 +109,10 @@ gene_set_members <- function(x) {
   # Create subsets with and without known Ensembl IDs
   mg <- dplyr::mutate(
     mg,
-    db_ensembl_gene =
-      dplyr::case_when(
-        str_detect(.data$db_gene_symbol, "^ENS[GM]") ~ .data$db_gene_symbol,
-        str_detect(.data$source_gene, "^ENS[GM]") ~ .data$source_gene
-      )
+    db_ensembl_gene = dplyr::case_when(
+      str_detect(.data$db_gene_symbol, "^ENS[GM]") ~ .data$db_gene_symbol,
+      str_detect(.data$source_gene, "^ENS[GM]") ~ .data$source_gene
+    )
   )
   mg_ens <- dplyr::filter(mg, !is.na(.data$db_ensembl_gene))
   mg_nonens <- dplyr::filter(mg, is.na(.data$db_ensembl_gene))
@@ -112,7 +129,8 @@ gene_set_members <- function(x) {
   missing_ens_genes <- setdiff(mg_nonens$db_gene_symbol, ens$db_gene_symbol)
   if (length(missing_ens_genes)) {
     # 2026.1.Hs: LOC102724843
-    warning("Some genes are missing Ensembl mappings: ", toString(missing_ens_genes))
+    # 2026.2.Hs: LINC00856
+    warning("Ensembl mappings are missing for: ", toString(missing_ens_genes))
     if (length(missing_ens_genes) > 3) {
       stop("Incomplete Ensembl mappings")
     }
@@ -120,15 +138,23 @@ gene_set_members <- function(x) {
 
   # Add Ensembl IDs to genes without them
   mg_nonens <- dplyr::select(mg_nonens, !"db_ensembl_gene")
-  mg_nonens <- inner_join(mg_nonens, ens, by = "db_gene_symbol", relationship = "many-to-many")
+  mg_nonens <- inner_join(
+    mg_nonens,
+    ens,
+    by = "db_gene_symbol",
+    relationship = "many-to-many"
+  )
 
   # Combine subsets with and without known Ensembl IDs
   mg <- bind_rows(mg_ens, mg_nonens)
 
   # Check that all of the source genes remain
-  missing_src_genes <- setdiff(drop_na(x$source_member)$source_id, mg$source_gene)
+  missing_src_genes <- setdiff(
+    drop_na(x$source_member)$source_id,
+    mg$source_gene
+  )
   if (length(missing_src_genes)) {
-    warning("Some source genes were lost: ", toString(missing_src_genes))
+    warning("Source genes lost: ", toString(missing_src_genes))
     if (length(missing_src_genes) > length(missing_ens_genes)) {
       stop("Source genes lost")
     }

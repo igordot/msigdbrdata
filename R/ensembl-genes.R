@@ -41,14 +41,30 @@ ensembl_genes <- function(x) {
   # C1 - positional - derived from the Chromosome and Karyotype band tracks from Ensembl BioMart
   # Reactome - derived from Reactome and filtered to remove inter-set redundancy
   # GTRD - genes predicted to contain TF binding sites in their promoter regions
-  mgs <- dplyr::filter(x$gene_set, str_detect(.data$collection_name, "C1|M1|REACTOME|GTRD"))
-  mgs <- dplyr::inner_join(mgs, x$gene_set_source_member, by = c("id" = "gene_set_id"))
+  mgs <- dplyr::filter(
+    x$gene_set,
+    str_detect(.data$collection_name, "C1|M1|REACTOME|GTRD")
+  )
+  mgs <- dplyr::inner_join(
+    mgs,
+    x$gene_set_source_member,
+    by = c("id" = "gene_set_id")
+  )
   mgs <- dplyr::distinct(mgs, .data$collection_name, .data$source_member_id)
-  mgs <- dplyr::inner_join(mgs, x$source_member, by = c("source_member_id" = "id"))
+  mgs <- dplyr::inner_join(
+    mgs,
+    x$source_member,
+    by = c("source_member_id" = "id")
+  )
   mgs <- dplyr::filter(mgs, !is.na(.data$gene_symbol_id))
   mgs <- dplyr::filter(mgs, str_detect(.data$source_id, "^ENS[GM]"))
   mgs <- dplyr::inner_join(mgs, x$gene_symbol, by = c("gene_symbol_id" = "id"))
-  mgs <- dplyr::select(mgs, collection = "collection_name", db_ensembl_gene = "source_id", db_gene_symbol = "symbol")
+  mgs <- dplyr::select(
+    mgs,
+    collection = "collection_name",
+    db_ensembl_gene = "source_id",
+    db_gene_symbol = "symbol"
+  )
   mgs <- dplyr::distinct(mgs)
 
   # Check that the table seems reasonable
@@ -138,16 +154,28 @@ ensembl_genes <- function(x) {
   ens_only <- dplyr::filter(ens, !.data$db_gene_symbol %in% mgs$db_gene_symbol)
 
   ens_filtered <- bind_rows(ens_1, ens_2, ens_3, ens_4, ens_5, ens_6, ens_only)
-  ens_filtered <- dplyr::distinct(ens_filtered, .data$db_ensembl_gene, .data$db_gene_symbol)
+  ens_filtered <- dplyr::distinct(
+    ens_filtered,
+    .data$db_ensembl_gene,
+    .data$db_gene_symbol
+  )
   # count(ens_filtered, db_gene_symbol, sort = TRUE)
 
   # Check that the gene symbols were not lost or altered
-  if (!identical(sort(unique(ens_filtered$db_gene_symbol)), sort(unique(ens$db_gene_symbol)))) {
+  if (
+    !identical(
+      sort(unique(ens_filtered$db_gene_symbol)),
+      sort(unique(ens$db_gene_symbol))
+    )
+  ) {
     stop("Gene symbols discrepancies in the final mapping table")
   }
 
   # Check the number of Ensembl IDs in the original and filtered tables
-  if (n_distinct(ens_filtered$db_ensembl_gene) / n_distinct(ens$db_ensembl_gene) < 0.8) {
+  if (
+    n_distinct(ens_filtered$db_ensembl_gene) / n_distinct(ens$db_ensembl_gene) <
+      0.8
+  ) {
     stop("Too many Ensembl IDs filtered")
   }
 
