@@ -3,10 +3,5 @@
 ^data-raw$
 ^LICENSE\.txt$
 ^\.github$
-^cran-comments\.md$
-^CRAN-SUBMISSION$
-^CRAN-RELEASE$
-^revdep$
-^_pkgdown\.yml$
-^docs$
-^pkgdown$
+^[.]?air[.]toml$
+^\.vscode$
