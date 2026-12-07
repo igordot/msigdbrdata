@@ -1,0 +1,10 @@
+test_that("gene_set_details()", {
+  expect_error(gene_set_details("x"), "must be a list")
+  gsd <- gene_set_details(mdb_mm)
+  expect_s3_class(gsd, "data.frame")
+  expect_identical(names(gsd), names(gene_set_details_mm))
+  expect_equal(nrow(gsd), nrow(mdb_mm$gene_set))
+  expect_equal(nrow(gsd), n_distinct(gsd$gs_id))
+  expect_identical(unique(gsd$db_version), "2026.1.Mm")
+  expect_identical(unique(gsd$db_target_species), "MM")
+})
