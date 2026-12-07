@@ -1,6 +1,6 @@
 Type: Package
 Package: msigdbrdata
-Title: MSigDB Data Frame
+Title: Build Data for 'msigdbr'
 Version: 26.1.0.9000
 Authors@R: 
     person("Igor", "Dolgalev", , "igor.dolgalev@nyumc.org", role = c("aut", "cre"),
