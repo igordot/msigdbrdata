@@ -8,5 +8,5 @@
 
 This package contains functions for preparing data for [msigdbr](https://doi.org/10.32614/CRAN.package.msigdbr).
 It is structured as an R package so that both the code and the generated data can be tested automatically.
-The code is public for transparency so anyone can see how the data is generated.
-It is not intended for direct use, so please install msigdbr instead.
+The package is public for transparency.
+It is not intended for direct use so please install msigdbr instead.
