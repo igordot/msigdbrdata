@@ -30,8 +30,10 @@ msigdb_ensembl <- function(x) {
   # Human_HGNC_ID_MSigDB - HGNC IDs
   url_base <- "https://data.broadinstitute.org/gsea-msigdb/msigdb/annotations"
   if (x$MSigDB$target_species_code == "HS") {
+    ens_pattern <- "^ENSG[0-9]"
     ens_url <- str_glue("{url_base}/human/Human_Ensembl_Gene_ID_MSigDB.v{version_name}.chip")
   } else if (x$MSigDB$target_species_code == "MM") {
+    ens_pattern <- "^ENSMUSG[0-9]"
     ens_url <- str_glue("{url_base}/mouse/Mouse_Ensembl_Gene_ID_MSigDB.v{version_name}.chip")
   } else {
     stop("Unknown target species: ", x$MSigDB$target_species_code)
@@ -59,7 +61,7 @@ msigdb_ensembl <- function(x) {
   ens <- filter(ens, .data$`Gene Symbol` %in% x$gene_symbol$symbol)
 
   # Keep only the standard Ensembl IDs
-  ens <- filter(ens, str_detect(.data$`Probe Set ID`, "^ENS"))
+  ens <- filter(ens, str_detect(.data$`Probe Set ID`, ens_pattern))
 
   # Keep only the relevant columns
   ens <- select(ens, "db_ensembl_gene" = "Probe Set ID", "db_gene_symbol" = "Gene Symbol")

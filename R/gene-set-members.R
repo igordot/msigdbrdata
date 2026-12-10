@@ -107,11 +107,12 @@ gene_set_members <- function(x) {
   }
 
   # Create subsets with and without known Ensembl IDs
+  ens_pattern <- switch(x$MSigDB$target_species_code, HS = "^ENSG[0-9]", MM = "^ENSMUSG[0-9]")
   mg <- dplyr::mutate(
     mg,
     db_ensembl_gene = dplyr::case_when(
-      str_detect(.data$db_gene_symbol, "^ENS[GM]") ~ .data$db_gene_symbol,
-      str_detect(.data$source_gene, "^ENS[GM]") ~ .data$source_gene
+      str_detect(.data$db_gene_symbol, ens_pattern) ~ .data$db_gene_symbol,
+      str_detect(.data$source_gene, ens_pattern) ~ .data$source_gene
     )
   )
   mg_ens <- dplyr::filter(mg, !is.na(.data$db_ensembl_gene))

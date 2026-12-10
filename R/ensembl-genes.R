@@ -57,7 +57,8 @@ ensembl_genes <- function(x) {
     by = c("source_member_id" = "id")
   )
   mgs <- dplyr::filter(mgs, !is.na(.data$gene_symbol_id))
-  mgs <- dplyr::filter(mgs, str_detect(.data$source_id, "^ENS[GM]"))
+  ens_pattern <- switch(x$MSigDB$target_species_code, HS = "^ENSG[0-9]", MM = "^ENSMUSG[0-9]")
+  mgs <- dplyr::filter(mgs, str_detect(.data$source_id, ens_pattern))
   mgs <- dplyr::inner_join(mgs, x$gene_symbol, by = c("gene_symbol_id" = "id"))
   mgs <- dplyr::select(
     mgs,
