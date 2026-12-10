@@ -1,11 +1,15 @@
+# msigdbrdata 26.2.0
+
+* Updates to MSigDB v2026.2.Hs and v2026.2.Mm.
+
 # msigdbrdata 26.1.0
 
-* Updated to MSigDB v2026.1.Hs and v2026.1.Mm.
-* Changed data export to a `.zip` archive of per-collection `.rds` files.
+* Updates to MSigDB v2026.1.Hs and v2026.1.Mm.
+* Data export is now a `.zip` archive of per-collection `.rds` files.
 
 # msigdbrdata 25.1.1
 
-* Changed package name.
+* Package renamed from msigdbdf to msigdbrdata.
 
 # msigdbdf 25.1.0
 
