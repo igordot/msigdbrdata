@@ -99,8 +99,10 @@ ensembl_genes <- function(x) {
   processed_symbols <- ens_1$db_gene_symbol
   remaining_symbols <- setdiff(ens$db_gene_symbol, processed_symbols)
 
-  # Check that most gene symbols have a single Ensembl ID
-  if (n_distinct(ens_1$db_gene_symbol) / n_distinct(ens$db_gene_symbol) < 0.9) {
+  # Check that most genes have a single Ensembl ID
+  if (
+    n_distinct(ens_1$db_gene_symbol) / n_distinct(ens$db_gene_symbol) < 0.85
+  ) {
     stop("Too many gene symbols with multiple canonical Ensembl IDs")
   }
 

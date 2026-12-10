@@ -3,7 +3,7 @@
 
 # Set the MSigDB database version -----
 
-msigdb_version <- "2026.1"
+msigdb_version <- "2026.2"
 
 # Load packages -----
 
@@ -13,35 +13,43 @@ library(stringr)
 # Import MSigDB gene sets (separate database files for Hs and Mm) -----
 
 mdb_hs <- msigdbrdata:::msigdb_sqlite(str_glue("{msigdb_version}.Hs"))
-if (length(mdb_hs) < 9) stop()
+stopifnot(length(mdb_hs) == 9)
 
 mdb_mm <- msigdbrdata:::msigdb_sqlite(str_glue("{msigdb_version}.Mm"))
-if (length(mdb_mm) < 9) stop()
+stopifnot(length(mdb_mm) == 9)
 
 # Generate gene_set_details -----
 
 gene_set_details_hs <- msigdbrdata:::gene_set_details(mdb_hs)
-if (n_distinct(gene_set_details_hs$gs_id) < 30000) stop()
+stopifnot(n_distinct(gene_set_details_hs$gs_id) > 30000)
 
 gene_set_details_mm <- msigdbrdata:::gene_set_details(mdb_mm)
-if (n_distinct(gene_set_details_mm$gs_id) < 15000) stop()
+stopifnot(n_distinct(gene_set_details_mm$gs_id) > 15000)
 
 # Check gene_set_details -----
 
 n_distinct(gene_set_details_hs$gs_id)
-table(gene_set_details_hs$gs_subcollection, gene_set_details_hs$gs_collection, useNA = "ifany")
+table(
+  gene_set_details_hs$gs_subcollection,
+  gene_set_details_hs$gs_collection,
+  useNA = "ifany"
+)
 
 n_distinct(gene_set_details_mm$gs_id)
-table(gene_set_details_mm$gs_subcollection, gene_set_details_mm$gs_collection, useNA = "ifany")
+table(
+  gene_set_details_mm$gs_subcollection,
+  gene_set_details_mm$gs_collection,
+  useNA = "ifany"
+)
 
 # Generate gene_set_members -----
 
 gene_set_members_hs <- msigdbrdata:::gene_set_members(mdb_hs)
-if (n_distinct(gene_set_members_hs$db_gene_symbol) < 40000) stop()
+stopifnot(n_distinct(gene_set_members_hs$db_gene_symbol) > 40000)
 str(gene_set_members_hs)
 
 gene_set_members_mm <- msigdbrdata:::gene_set_members(mdb_mm)
-if (n_distinct(gene_set_members_mm$db_gene_symbol) < 40000) stop()
+stopifnot(n_distinct(gene_set_members_mm$db_gene_symbol) > 40000)
 str(gene_set_members_mm)
 
 # Check gene_set_members -----
@@ -55,7 +63,7 @@ gene_ids |>
   count(db_gene_symbol, sort = TRUE) |>
   head(10)
 
-# Check human Ensembl multi-mapping genes, ignoring where the source gene is an Ensembl ID
+# Check human Ensembl multi-mapping genes where the source is not Ensembl ID
 gene_ids |>
   filter(!str_detect(source_gene, "^ENS")) |>
   distinct(db_gene_symbol, db_ncbi_gene, db_ensembl_gene) |>
@@ -68,7 +76,7 @@ filter(gene_ids, db_gene_symbol == "KIR2DL3" | source_gene == "KIR2DL3")
 filter(gene_ids, db_gene_symbol == "C2" | source_gene == "C2")
 filter(gene_ids, db_gene_symbol == "Cxcl2" | source_gene == "Cxcl2")
 
-# Check mouse Ensembl multi-mapping genes, ignoring where the source gene is an Ensembl ID
+# Check mouse Ensembl multi-mapping genes where the source is not Ensembl ID
 gene_set_members_mm |>
   filter(!str_detect(source_gene, "^ENS")) |>
   distinct(db_gene_symbol, db_ncbi_gene, db_ensembl_gene) |>

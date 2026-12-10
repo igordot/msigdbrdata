@@ -21,7 +21,6 @@ files <- data.frame(
   df_rds = character()
 )
 
-
 # Export all species as a single zip file containing one RDS per collection
 for (target_species in c("HS", "MM")) {
   mdb <- msigdbrdata(target_species = target_species)
@@ -81,13 +80,22 @@ stopifnot(length(base_version) == 1)
 summary_rds <- glue("msigdb.{base_version}.summary.rds")
 saveRDS(summary, summary_rds)
 
+# Set the zip file name (delete any previous file since zip() would add to it)
+zip_file <- glue("msigdb.{base_version}.zip")
+unlink(zip_file)
+
 # Combine all RDS files into a single zip file
 rds_files <- c(summary_rds, unique(summary$df_rds))
 stopifnot(length(rds_files) > 15)
 stopifnot(all(file.exists(rds_files)))
-zip_file <- glue("msigdb.{base_version}.zip")
-zip(zip_file, rds_files)
+zip_status <- zip(zip_file, rds_files)
+stopifnot(zip_status == 0L)
+zip_contents <- unzip(zip_file, list = TRUE)
+stopifnot(setequal(zip_contents$Name, rds_files))
+stopifnot(all(zip_contents$Length == file.size(zip_contents$Name)))
 unlink(rds_files)
-zip_md5 <- tools::md5sum(zip_file)
 message(glue("Created {zip_file} with {length(rds_files)} RDS files"))
+
+# Zip stores timestamps so rerunning the export changes the checksum
+zip_md5 <- tools::md5sum(zip_file)
 message(glue("MD5: {zip_md5}"))

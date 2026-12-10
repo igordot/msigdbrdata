@@ -7,7 +7,8 @@
 #' * 2023.2 - 110 (July 2023)
 #' * 2024.1 - 112 (May 2024)
 #' * 2025.1 - 114 (May 2025)
-#' * 2026.1 - 115 (September 2026)
+#' * 2026.1 - 115 (September 2025)
+#' * 2026.2 - 116 (September 2026)
 #'
 #' @param x A list of data frames returned by `msigdb_sqlite()`.
 #'
