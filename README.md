@@ -6,7 +6,8 @@
 [![Codecov test coverage](https://codecov.io/gh/igordot/msigdbrdata/graph/badge.svg)](https://app.codecov.io/gh/igordot/msigdbrdata)
 <!-- badges: end -->
 
-This package contains functions for preparing data for [msigdbr](https://doi.org/10.32614/CRAN.package.msigdbr).
-It is structured as an R package so that both the code and the generated data can be tested automatically.
-The package is public for transparency.
-It is not intended for direct use so please install msigdbr instead.
+The msigdbrdata package contains functions for preparing data for [msigdbr](https://doi.org/10.32614/CRAN.package.msigdbr).
+It is structured as an R package so that both the code and the generated data can be automatically tested.
+It is public for transparency and is not intended for direct use.
+The data structure is not stable and may change without notice.
+Please install msigdbr to access the data.
