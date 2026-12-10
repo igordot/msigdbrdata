@@ -4,6 +4,7 @@ export(msigdbrdata)
 import(tidyselect)
 import(utils)
 importFrom(dplyr,
+  across,
   add_count,
   arrange,
   bind_rows,

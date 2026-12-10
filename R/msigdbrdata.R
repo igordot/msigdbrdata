@@ -16,7 +16,7 @@
 #'
 #' Castanza AS, Recla JM, Eby D, Thorvaldsdóttir H, Bult CJ, Mesirov JP. Extending support for mouse data in the Molecular Signatures Database (MSigDB). *Nat Methods*. 2023 Nov;20(11):1619-1620. \doi{10.1038/s41592-023-02014-7}
 #'
-#' @importFrom dplyr arrange inner_join
+#' @importFrom dplyr across arrange inner_join mutate
 #'
 #' @export
 msigdbrdata <- function(target_species = c("HS", "MM")) {
@@ -25,14 +25,17 @@ msigdbrdata <- function(target_species = c("HS", "MM")) {
 
   # Select tables based on target species
   if (target_species == "HS") {
-    mdb <- dplyr::inner_join(gene_set_members_hs, gene_set_details_hs, by = "gs_id")
+    mdb <- inner_join(gene_set_members_hs, gene_set_details_hs, by = "gs_id")
   }
   if (target_species == "MM") {
-    mdb <- dplyr::inner_join(gene_set_members_mm, gene_set_details_mm, by = "gs_id")
+    mdb <- inner_join(gene_set_members_mm, gene_set_details_mm, by = "gs_id")
   }
 
+  # Return character labels for columns stored as factors
+  mdb <- mutate(mdb, across(where(is.factor), as.character))
+
   # Sort by gene set so multiple genes are clearly visible
-  mdb <- dplyr::arrange(
+  mdb <- arrange(
     mdb,
     .data$gs_id,
     .data$db_gene_symbol,

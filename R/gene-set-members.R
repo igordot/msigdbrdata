@@ -107,7 +107,11 @@ gene_set_members <- function(x) {
   }
 
   # Create subsets with and without known Ensembl IDs
-  ens_pattern <- switch(x$MSigDB$target_species_code, HS = "^ENSG[0-9]", MM = "^ENSMUSG[0-9]")
+  ens_pattern <- switch(
+    x$MSigDB$target_species_code,
+    HS = "^ENSG[0-9]",
+    MM = "^ENSMUSG[0-9]"
+  )
   mg <- dplyr::mutate(
     mg,
     db_ensembl_gene = dplyr::case_when(
@@ -171,7 +175,7 @@ gene_set_members <- function(x) {
     .data$gs_id
   )
 
-  # Sorting by db_gene_symbol, source_gene results in the best "xz" compression
+  # Group rows by gene and factor repeated identifiers for better compression
   mg <- dplyr::arrange(
     mg,
     .data$db_gene_symbol,
@@ -180,6 +184,8 @@ gene_set_members <- function(x) {
     .data$db_ncbi_gene,
     .data$gs_id
   )
+  mg$gs_id <- factor(mg$gs_id)
+  mg$source_gene <- factor(mg$source_gene)
 
   # Confirm that the object is a data frame
   mg <- as.data.frame(mg)
