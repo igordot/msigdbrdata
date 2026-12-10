@@ -1,6 +1,6 @@
-MIT License
+# MIT License
 
-Copyright (c) 2024-2026
+Copyright (c) 2024-2026 Igor Dolgalev
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,10 +20,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The contents of MSigDB are protected by copyright (c) 2004-2023 Broad Institute,
+# MSigDB data notices
+
+The contents of MSigDB are protected by copyright (c) 2004-2025 Broad Institute,
 Inc., Massachusetts Institute of Technology, and Regents of the University of
 California, subject to the terms and conditions of the Creative Commons
 Attribution 4.0 International License.
+
+Some MSigDB gene sets are distributed with further restrictions.
 
 MSigDB gene sets derived from the freely available subset of KEGG MEDICUS are
 protected by copyright, (c) 2009- 2023 Kanehisa Laboratories, all rights
